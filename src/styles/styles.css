@@ -148,6 +148,57 @@ body {
   height: auto;
 }
 
+/* ── KOLOFON ──
+   Egen seksjon nederst på om-siden om hvordan porteføljen er laget. Holdes
+   i samme nøkterne typografi som resten av siden — ingen kort, rammer eller
+   aksentfarger, bare en etikett over hver verdi, slik case-sidenes hero-meta
+   også gjør det. */
+.colophon {
+  padding: 0 var(--side) 5rem;
+}
+.colophon-title {
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+/* auto-fit framfor et fast antall spalter: på telefon blir det én, og
+   oppover legger den til spalter når det er plass til 260px hver. */
+.colophon-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.25rem 3rem;
+  margin-bottom: 2.5rem;
+}
+.colophon-specs dt {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.colophon-specs dd {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 44ch;
+}
+
+.colophon-link {
+  /* min-height gir en treffflate på 44px; se .project-item. */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.colophon-link span { transition: transform 0.25s ease; }
+.colophon-link:hover span { transform: translate(2px, -2px); }
+
 /* ── FOOTER ──
    Kontaktinformasjonen lå tidligere på en egen side. Den står nå her, så den
    følger med på alle sidene. Footeren ligger utenfor case-sidenes fargede
