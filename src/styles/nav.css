@@ -57,6 +57,20 @@ nav {
   flex: none;
 }
 
+/* Ikonet skal lese som en etikett for gruppa, ikke som en knapp, så det står
+   i samme dempede grå som det uvalgte språket. --muted er 4,6:1 mot hvitt,
+   godt over 3:1-kravet til grafiske symboler. */
+.lang-switch > svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  /* Ingen egen marg her: «no»-knappen har sin egen venstre-padding, og den
+     er nok. Står globusen like langt unna «no» som «no» står fra «en»,
+     leses den som et tredje element i rekka i stedet for som en etikett
+     på de to. */
+  color: var(--muted);
+}
+
 .lang-option {
   /* Samme treffflate på 44px som lenkene ellers på siden. */
   display: flex;
@@ -146,4 +160,10 @@ nav {
 
   /* Med mus er 44px unødvendig, som for lenkene i styles.css. */
   .lang-option { min-height: 0; padding: 0.2rem 0.5rem; }
+
+  /* «en» skal stå på samme loddrette linje som signaturen i footeren.
+     Knappeboksen gjør det allerede, men paddingen over skyver selve
+     glyfene 0,5rem innenfor kanten. Her trekkes velgeren like mye ut
+     igjen, så teksten flukter — treffflaten beholder hele bredden. */
+  .lang-switch { margin-right: -0.5rem; }
 }

@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { LANGUAGES, useLanguage } from '../i18n/LanguageProvider';
 
 // Språkvalget står i nav-en på alle sider. To knapper framfor én bryter:
@@ -17,6 +18,11 @@ export default function LanguageToggle({ className = '' }) {
       role="group"
       aria-label={t('Velg språk', 'Choose language')}
     >
+      {/* Globusen sier at dette er språkvalg før man rekker å lese kodene.
+          Den er rent dekorativ — aria-label på gruppa sier det samme til
+          skjermlesere, og Icon setter aria-hidden selv. */}
+      <Icon name="globe" />
+
       {LANGUAGES.map((code) => (
         <button
           key={code}
