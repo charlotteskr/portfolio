@@ -1,23 +1,7 @@
-import { Fragment, useCallback, useState } from 'react';
-import {
-  brandColorGroups,
-  brandIllustrations,
-  brandLogos,
-  brandType,
-  competitors,
-  controllers,
-  findings,
-  heroMeta,
-  insights,
-  moscow,
-  myContribution,
-  physical,
-  posters,
-  processPhases,
-  team,
-  walkthrough,
-} from '../data/smart';
+import { Fragment, useCallback, useMemo, useState } from 'react';
+import { smartData } from '../data/smart';
 import { Icon } from '../components/Icon';
+import { useT } from '../i18n/LanguageProvider';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLightbox } from '../hooks/useLightbox';
 import { usePageClass } from '../hooks/usePageClass';
@@ -31,6 +15,26 @@ function revealClass(index, cycle) {
 }
 
 export default function Smart() {
+  const t = useT();
+  const {
+    brandColorGroups,
+    brandIllustrations,
+    brandLogos,
+    brandType,
+    competitors,
+    controllers,
+    findings,
+    heroMeta,
+    insights,
+    moscow,
+    myContribution,
+    physical,
+    posters,
+    processPhases,
+    team,
+    walkthrough,
+  } = useMemo(() => smartData(t), [t]);
+
   useDocumentTitle('smArt — Charlotte Skråmestø');
   usePageClass('case-smart');
   useReveal();
@@ -50,15 +54,18 @@ export default function Smart() {
       {/* HERO */}
       <section className="sm-hero">
         <div className="sm-hero-inner">
-          <p className="sm-hero-tag">Prosjekt — Interaksjonsdesign / UX</p>
+          <p className="sm-hero-tag">
+            {t('Prosjekt — Interaksjonsdesign / UX', 'Project — Interaction design / UX')}
+          </p>
           <h1 className="sm-hero-title">
             smArt
-            <em>en interaktiv AI-kunstutstilling</em>
+            <em>{t('en interaktiv AI-kunstutstilling', 'an interactive AI art exhibition')}</em>
           </h1>
           <p className="sm-hero-desc">
-            For noen kan et museumsbesøk oppleves som kjedelig. smArt lar publikum ta del i
-            selve kunstproduksjonen: du velger en kunststil, utstillingen tar et bilde av deg,
-            og AI-en gjør deg om til et unikt kunstverk.
+            {t(
+              'For noen kan et museumsbesøk oppleves som kjedelig. smArt lar publikum ta del i selve kunstproduksjonen: du velger en kunststil, utstillingen tar et bilde av deg, og AI-en gjør deg om til et unikt kunstverk.',
+              'For some people a trip to the museum is simply boring. smArt lets the audience take part in making the art: you pick an art style, the exhibition takes your photo, and the AI turns you into a one-off artwork.'
+            )}
           </p>
         </div>
         <div className="sm-hero-meta">
@@ -70,7 +77,7 @@ export default function Smart() {
           ))}
         </div>
         <a href="#losning" className="sm-hero-cta">
-          Se løsningen
+          {t('Se løsningen', 'See the solution')}
           <span>↓</span>
         </a>
       </section>
@@ -79,21 +86,26 @@ export default function Smart() {
       <section className="sm-problem">
         <div className="sm-eyebrow reveal">
           <div className="sm-eyebrow-dot" />
-          <span className="sm-eyebrow-text">Problemstilling</span>
+          <span className="sm-eyebrow-text">{t('Problemstilling', 'Problem statement')}</span>
         </div>
         <div className="sm-problem-grid">
           <div>
-            <h2 className="sm-title reveal">Hvordan gjøre kunst engasjerende?</h2>
+            <h2 className="sm-title reveal">
+              {t('Hvordan gjøre kunst engasjerende?', 'How do you make art engaging?')}
+            </h2>
           </div>
           <div>
             <p className="sm-body reveal">
-              Hvordan kan vi gjøre kunstutstillinger interaktive og engasjerende, slik at
-              de skaper et personlig og varig inntrykk hos unge voksne?
+              {t(
+                'Hvordan kan vi gjøre kunstutstillinger interaktive og engasjerende, slik at de skaper et personlig og varig inntrykk hos unge voksne?',
+                'How might we make art exhibitions interactive and engaging, so that they leave a personal and lasting impression on young adults?'
+              )}
             </p>
             <p className="sm-body reveal reveal-delay-1" style={{ marginTop: '1rem' }}>
-              smArt var et gruppeprosjekt med seks personer. Mitt bidrag lå på UX-siden —
-              innsiktsarbeid, konkurrentanalyse, prioritering av krav, wireframes og den
-              visuelle identiteten.
+              {t(
+                'smArt var et gruppeprosjekt med seks personer. Mitt bidrag lå på UX-siden — innsiktsarbeid, konkurrentanalyse, prioritering av krav, wireframes og den visuelle identiteten.',
+                'smArt was a group project with six people. My contribution was on the UX side — research, competitor analysis, prioritising requirements, wireframes and the visual identity.'
+              )}
             </p>
           </div>
         </div>
@@ -103,18 +115,20 @@ export default function Smart() {
       <section className="sm-team tinted">
         <div className="sm-eyebrow reveal">
           <div className="sm-eyebrow-dot" />
-          <span className="sm-eyebrow-text">Team</span>
+          <span className="sm-eyebrow-text">{t('Team', 'Team')}</span>
         </div>
-        <h2 className="sm-title reveal">Hvem gjorde hva</h2>
+        <h2 className="sm-title reveal">{t('Hvem gjorde hva', 'Who did what')}</h2>
         <p className="sm-body reveal">
-          smArt ble utviklet av seks studenter — tre fra interaksjonsdesign og tre fra
-          programvareutvikling.
+          {t(
+            'smArt ble utviklet av seks studenter — tre fra interaksjonsdesign og tre fra programvareutvikling.',
+            'smArt was built by six students — three from interaction design and three from software engineering.'
+          )}
         </p>
 
         <div className="sm-me reveal">
           <div className="sm-me-head">
             <span className="sm-me-name">Charlotte Skråmestø</span>
-            <span className="sm-me-role">UX-design</span>
+            <span className="sm-me-role">{t('UX-design', 'UX design')}</span>
           </div>
           {myContribution.map((paragraph) => (
             <p className="sm-me-text" key={paragraph}>
@@ -123,7 +137,7 @@ export default function Smart() {
           ))}
         </div>
 
-        <h3 className="sm-team-heading reveal">Resten av teamet</h3>
+        <h3 className="sm-team-heading reveal">{t('Resten av teamet', 'The rest of the team')}</h3>
         <div className="sm-team-grid reveal">
           {team.map((member) => (
             <div className="sm-team-member" key={member.name}>
@@ -140,9 +154,12 @@ export default function Smart() {
           <div className="sm-eyebrow-dot" />
           <span className="sm-eyebrow-text">Double Diamond</span>
         </div>
-        <h2 className="sm-title reveal">Prosessen</h2>
+        <h2 className="sm-title reveal">{t('Prosessen', 'The process')}</h2>
         <p className="sm-body reveal">
-          Klikk på en fase for å se hva vi gjorde i den.
+          {t(
+            'Klikk på en fase for å se hva vi gjorde i den.',
+            'Select a phase to see what we did in it.'
+          )}
         </p>
 
         <div className="sm-process-track reveal">
@@ -179,10 +196,14 @@ export default function Smart() {
           <div className="sm-eyebrow-dot" />
           <span className="sm-eyebrow-text">Discover</span>
         </div>
-        <h2 className="sm-title reveal">Slik samlet vi innsikt</h2>
+        <h2 className="sm-title reveal">
+          {t('Slik samlet vi innsikt', 'How we gathered insight')}
+        </h2>
         <p className="sm-body reveal">
-          For å forstå brukerens perspektiv og behov var det avgjørende å gjøre grundig
-          research og bygge empati med brukeren gjennom flere metoder.
+          {t(
+            'For å forstå brukerens perspektiv og behov var det avgjørende å gjøre grundig research og bygge empati med brukeren gjennom flere metoder.',
+            'To understand the user perspective and their needs, it was essential to do thorough research and build empathy through several different methods.'
+          )}
         </p>
 
         <div className="sm-insights-grid">
@@ -209,9 +230,9 @@ export default function Smart() {
       <section className="sm-findings">
         <div className="sm-eyebrow reveal">
           <div className="sm-eyebrow-dot" />
-          <span className="sm-eyebrow-text">Hovedfunn</span>
+          <span className="sm-eyebrow-text">{t('Hovedfunn', 'Key findings')}</span>
         </div>
-        <h2 className="sm-title reveal">Hva vi oppdaget</h2>
+        <h2 className="sm-title reveal">{t('Hva vi oppdaget', 'What we found')}</h2>
         <div className="sm-findings-grid">
           {findings.map((item, index) => (
             <div className={`sm-finding ${revealClass(index, 4)}`} key={item.label}>
@@ -229,11 +250,12 @@ export default function Smart() {
           <div className="sm-eyebrow-dot" />
           <span className="sm-eyebrow-text">Define</span>
         </div>
-        <h2 className="sm-title reveal">Hva finnes fra før?</h2>
+        <h2 className="sm-title reveal">{t('Hva finnes fra før?', 'What already exists?')}</h2>
         <p className="sm-body reveal">
-          Vi kartla tre eksisterende løsninger for å forstå hvor smArt skilte seg fra det som
-          allerede var på markedet. Et gjennomgående mønster: løsningene er morsomme, men
-          lærer deg lite om selve kunsten.
+          {t(
+            'Vi kartla tre eksisterende løsninger for å forstå hvor smArt skilte seg fra det som allerede var på markedet. Et gjennomgående mønster: løsningene er morsomme, men lærer deg lite om selve kunsten.',
+            'We mapped three existing solutions to work out where smArt differed from what was already on the market. One pattern ran through all of them: they are fun, but they teach you very little about the art itself.'
+          )}
         </p>
 
         <div className="sm-competitors">
@@ -244,7 +266,7 @@ export default function Smart() {
               <p className="sm-competitor-value">{item.value}</p>
               <div className="sm-proscons">
                 <div>
-                  <div className="sm-proscons-title pro">Fordeler</div>
+                  <div className="sm-proscons-title pro">{t('Fordeler', 'Pros')}</div>
                   <ul className="pro-list">
                     {item.pros.map((pro) => (
                       <li key={pro}>{pro}</li>
@@ -252,7 +274,7 @@ export default function Smart() {
                   </ul>
                 </div>
                 <div>
-                  <div className="sm-proscons-title con">Ulemper</div>
+                  <div className="sm-proscons-title con">{t('Ulemper', 'Cons')}</div>
                   <ul className="con-list">
                     {item.cons.map((con) => (
                       <li key={con}>{con}</li>
@@ -271,10 +293,14 @@ export default function Smart() {
           <div className="sm-eyebrow-dot" />
           <span className="sm-eyebrow-text">Develop</span>
         </div>
-        <h2 className="sm-title reveal">Prioritering og valg</h2>
+        <h2 className="sm-title reveal">
+          {t('Prioritering og valg', 'Prioritising and deciding')}
+        </h2>
         <p className="sm-body reveal">
-          Med MoSCoW-metoden sorterte vi kravene fra viktigst til minst viktig, slik at
-          utviklingsteamet visste hva som måtte på plass først.
+          {t(
+            'Med MoSCoW-metoden sorterte vi kravene fra viktigst til minst viktig, slik at utviklingsteamet visste hva som måtte på plass først.',
+            'Using the MoSCoW method we sorted the requirements from most to least important, so the development team knew what had to be in place first.'
+          )}
         </p>
 
         <div className="sm-moscow">
@@ -294,13 +320,16 @@ export default function Smart() {
         </div>
 
         <h3 className="sm-title reveal" style={{ fontSize: '1.6rem', marginTop: '4rem' }}>
-          Hvordan skal brukeren styre utstillingen?
+          {t(
+            'Hvordan skal brukeren styre utstillingen?',
+            'How should people control the exhibition?'
+          )}
         </h3>
         <p className="sm-body reveal">
-          Fem alternativer ble vurdert opp mot hverandre, med universell utforming og
-          installasjonsbehov som de tyngste kriteriene. Løsningen som ble bygget, endte på en
-          berøringsbasert kontroller: en telefon i et eget stativ, med enkle piltaster på
-          skjermen.
+          {t(
+            'Fem alternativer ble vurdert opp mot hverandre, med universell utforming og installasjonsbehov som de tyngste kriteriene. Løsningen som ble bygget, endte på en berøringsbasert kontroller: en telefon i et eget stativ, med enkle piltaster på skjermen.',
+            'Five options were weighed against each other, with accessibility and installation requirements as the heaviest criteria. What we ended up building was a touch-based controller: a phone in its own stand, with simple arrow keys on screen.'
+          )}
         </p>
 
         <div className="sm-controllers">
@@ -311,11 +340,11 @@ export default function Smart() {
             >
               <div className="sm-controller-name">
                 {item.name}
-                {item.chosen && <span className="sm-chosen-flag">Valgt</span>}
+                {item.chosen && <span className="sm-chosen-flag">{t('Valgt', 'Chosen')}</span>}
               </div>
               <div className="sm-proscons">
                 <div>
-                  <div className="sm-proscons-title pro">Fordeler</div>
+                  <div className="sm-proscons-title pro">{t('Fordeler', 'Pros')}</div>
                   <ul className="pro-list">
                     {item.pros.map((pro) => (
                       <li key={pro}>{pro}</li>
@@ -323,7 +352,7 @@ export default function Smart() {
                   </ul>
                 </div>
                 <div>
-                  <div className="sm-proscons-title con">Ulemper</div>
+                  <div className="sm-proscons-title con">{t('Ulemper', 'Cons')}</div>
                   <ul className="con-list">
                     {item.cons.map((con) => (
                       <li key={con}>{con}</li>
@@ -340,16 +369,19 @@ export default function Smart() {
       <section className="sm-identity tinted">
         <div className="sm-eyebrow reveal">
           <div className="sm-eyebrow-dot" />
-          <span className="sm-eyebrow-text">Visuell identitet</span>
+          <span className="sm-eyebrow-text">{t('Visuell identitet', 'Visual identity')}</span>
         </div>
-        <h2 className="sm-title reveal">Nøytralt uttrykk, organiske former</h2>
+        <h2 className="sm-title reveal">
+          {t('Nøytralt uttrykk, organiske former', 'A neutral look, organic shapes')}
+        </h2>
         <p className="sm-body reveal">
-          Den visuelle identiteten bygger på en nøytral palett og organiske former, inspirert
-          av tradisjonelle museer. smArt skulle kunne tilpasse seg alt fra klassiske museer til
-          mer ekspressive installasjoner.
+          {t(
+            'Den visuelle identiteten bygger på en nøytral palett og organiske former, inspirert av tradisjonelle museer. smArt skulle kunne tilpasse seg alt fra klassiske museer til mer ekspressive installasjoner.',
+            'The visual identity is built on a neutral palette and organic shapes, drawing on traditional museums. smArt had to be able to sit just as well in a classical museum as in a more expressive installation.'
+          )}
         </p>
 
-        <h3 className="sm-title sm-subtitle reveal">Logo</h3>
+        <h3 className="sm-title sm-subtitle reveal">{t('Logo', 'Logo')}</h3>
 
         <div className="sm-logos">
           {brandLogos.map((logo, index) => (
@@ -371,11 +403,12 @@ export default function Smart() {
           ))}
         </div>
 
-        <h3 className="sm-title sm-subtitle reveal">Farge</h3>
+        <h3 className="sm-title sm-subtitle reveal">{t('Farge', 'Colour')}</h3>
         <p className="sm-body reveal">
-          Paletten tar utgangspunkt i varme, innbydende og nedtonede farger. Hover
-          state-fargene vises når musepekeren holdes over de ulike kunststilene på
-          hjemsiden, og de går igjen i plakaten.
+          {t(
+            'Paletten tar utgangspunkt i varme, innbydende og nedtonede farger. Hover state-fargene vises når musepekeren holdes over de ulike kunststilene på hjemsiden, og de går igjen i plakaten.',
+            'The palette starts from warm, inviting, muted colours. The hover-state colours appear when you point at the different art styles on the start screen, and they come back in the poster.'
+          )}
         </p>
 
         {brandColorGroups.map((group) => (
@@ -396,9 +429,12 @@ export default function Smart() {
           </div>
         ))}
 
-        <h3 className="sm-title sm-subtitle reveal">Typografi</h3>
+        <h3 className="sm-title sm-subtitle reveal">{t('Typografi', 'Typography')}</h3>
         <p className="sm-body reveal">
-          Alle tre fontene er tilgjengelige fra Google Fonts.
+          {t(
+            'Alle tre fontene er tilgjengelige fra Google Fonts.',
+            'All three typefaces are available from Google Fonts.'
+          )}
         </p>
 
         <ul className="sm-type-list reveal">
@@ -414,10 +450,12 @@ export default function Smart() {
           ))}
         </ul>
 
-        <h3 className="sm-title sm-subtitle reveal">Illustrasjoner</h3>
+        <h3 className="sm-title sm-subtitle reveal">{t('Illustrasjoner', 'Illustrations')}</h3>
         <p className="sm-body reveal">
-          Fire illustrasjoner tegnet i Illustrator. De går igjen på sidene for hver
-          kunststil, der tre av dem står som kjennetegnene ved stilen.
+          {t(
+            'Fire illustrasjoner tegnet i Illustrator. De går igjen på sidene for hver kunststil, der tre av dem står som kjennetegnene ved stilen.',
+            'Four illustrations drawn in Illustrator. They recur on the page for each art style, where three of them stand for the characteristics of that style.'
+          )}
         </p>
 
         <div className="sm-illus">
@@ -441,24 +479,30 @@ export default function Smart() {
           <div className="sm-eyebrow-dot" />
           <span className="sm-eyebrow-text">Deliver</span>
         </div>
-        <h2 className="sm-title reveal">Den ferdige utstillingen</h2>
+        <h2 className="sm-title reveal">
+          {t('Den ferdige utstillingen', 'The finished exhibition')}
+        </h2>
         <p className="sm-body reveal">
-          smArt er en interaktiv kunstutstilling der du lager unike kunstverk ved hjelp av
-          kunstig intelligens. Utstillingen genererer bilder ut fra utseendet ditt og
-          kunststilen du velger — et digitalt verk som blander teknologiens skaperkraft med
-          din egen identitet.
+          {t(
+            'smArt er en interaktiv kunstutstilling der du lager unike kunstverk ved hjelp av kunstig intelligens. Utstillingen genererer bilder ut fra utseendet ditt og kunststilen du velger — et digitalt verk som blander teknologiens skaperkraft med din egen identitet.',
+            'smArt is an interactive art exhibition where you make one-off artworks with the help of artificial intelligence. It generates images from how you look and the art style you pick — a digital work that blends the creative power of the technology with your own identity.'
+          )}
         </p>
         <p className="sm-body reveal reveal-delay-1" style={{ marginTop: '1rem' }}>
-          Gjennom Web of Things (WoT) snakker enhetene sammen. Du navigerer med en
-          kontroller, et webkamera fanger ansiktet ditt, og på skjermen ser du kunstverket
-          bli til. Du er både kunstneren og motivet.
+          {t(
+            'Gjennom Web of Things (WoT) snakker enhetene sammen. Du navigerer med en kontroller, et webkamera fanger ansiktet ditt, og på skjermen ser du kunstverket bli til. Du er både kunstneren og motivet.',
+            'The devices talk to each other through Web of Things (WoT). You navigate with a controller, a webcam captures your face, and on the screen you watch the artwork take shape. You are both the artist and the subject.'
+          )}
         </p>
 
         <h3 className="sm-title reveal" style={{ fontSize: '1.6rem', marginTop: '4rem' }}>
-          Det brukeren møter i rommet
+          {t('Det brukeren møter i rommet', 'What you meet in the room')}
         </h3>
         <p className="sm-body reveal">
-          Utstillingen er like mye et fysisk oppsett som et grensesnitt.
+          {t(
+            'Utstillingen er like mye et fysisk oppsett som et grensesnitt.',
+            'The exhibition is as much a physical setup as it is an interface.'
+          )}
         </p>
 
         <div className="sm-physical">
@@ -482,11 +526,13 @@ export default function Smart() {
         </div>
 
         <h3 className="sm-title reveal" style={{ fontSize: '1.6rem', marginTop: '4rem' }}>
-          Slik klikker brukeren seg gjennom
+          {t('Slik klikker brukeren seg gjennom', 'How you click your way through')}
         </h3>
         <p className="sm-body reveal">
-          Seks skjermer fra den ferdige prototypen, koblet sammen i den rekkefølgen brukeren
-          møter dem. Klikk på en skjerm for å se den i full størrelse.
+          {t(
+            'Seks skjermer fra den ferdige prototypen, koblet sammen i den rekkefølgen brukeren møter dem. Klikk på en skjerm for å se den i full størrelse.',
+            'Six screens from the finished prototype, linked up in the order you meet them. Click a screen to see it full size.'
+          )}
         </p>
 
         <div className="sm-map">
@@ -497,7 +543,10 @@ export default function Smart() {
                   type="button"
                   className="sm-map-shot"
                   onClick={() => setZoomed({ image: item.image, alt: item.alt })}
-                  aria-label={`Åpne «${item.title}» i full størrelse`}
+                  aria-label={t(
+                    `Åpne «${item.title}» i full størrelse`,
+                    `Open “${item.title}” at full size`
+                  )}
                 >
                   <img
                     src={item.image}
@@ -531,13 +580,16 @@ export default function Smart() {
       <section className="sm-posters">
         <div className="sm-eyebrow reveal">
           <div className="sm-eyebrow-dot" />
-          <span className="sm-eyebrow-text">Plakater</span>
+          <span className="sm-eyebrow-text">{t('Plakater', 'Posters')}</span>
         </div>
-        <h2 className="sm-title reveal">To plakater til utstillingen</h2>
+        <h2 className="sm-title reveal">
+          {t('To plakater til utstillingen', 'Two posters for the exhibition')}
+        </h2>
         <p className="sm-body reveal">
-          Som en del av utstillingen utformet vi to plakater: en teknisk plakat som
-          dokumenterer løsningen, og en visuell plakat som forklarer opplevelsen. Klikk
-          på en plakat for å se den i full størrelse.
+          {t(
+            'Som en del av utstillingen utformet vi to plakater: en teknisk plakat som dokumenterer løsningen, og en visuell plakat som forklarer opplevelsen. Klikk på en plakat for å se den i full størrelse.',
+            'As part of the exhibition we designed two posters: a technical one documenting the solution, and a visual one explaining the experience. Click a poster to see it full size.'
+          )}
         </p>
 
         <div className="sm-poster-grid">
@@ -547,7 +599,10 @@ export default function Smart() {
                 type="button"
                 className="sm-poster-shot"
                 onClick={() => setZoomed({ image: poster.image, alt: poster.alt })}
-                aria-label={`Åpne «${poster.title}» i full størrelse`}
+                aria-label={t(
+                  `Åpne «${poster.title}» i full størrelse`,
+                  `Open “${poster.title}” at full size`
+                )}
               >
                 <img
                   src={poster.image}
@@ -579,7 +634,7 @@ export default function Smart() {
           <button
             type="button"
             className="sm-lightbox-close"
-            aria-label="Lukk"
+            aria-label={t('Lukk', 'Close')}
             onClick={closeLightbox}
           >
             ×

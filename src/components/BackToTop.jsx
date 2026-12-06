@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { projects } from '../data/projects';
+import { useT } from '../i18n/LanguageProvider';
 
 // Case-sidene er lange — dagens artikkelside på Storebrand alene er sju
 // skjermhøyder. Knappen dukker opp når man har scrollet et stykke ned, og
@@ -14,6 +15,7 @@ const projectPaths = projects.map((project) => `/${project.slug}`);
 export default function BackToTop() {
   const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
+  const t = useT();
 
   const onProjectPage = projectPaths.includes(pathname);
 
@@ -34,7 +36,7 @@ export default function BackToTop() {
       className={`to-top${visible ? ' visible' : ''}`}
       // html har scroll-behavior: smooth, så selve rullingen animeres av CSS-en.
       onClick={() => window.scrollTo({ top: 0 })}
-      aria-label="Til toppen av siden"
+      aria-label={t('Til toppen av siden', 'Back to top of page')}
       // Utenfor tabrekkefølgen og skjult for skjermlesere så lenge den ikke er
       // framme — ellers kan man tabbe til en knapp som ikke er synlig.
       aria-hidden={!visible}

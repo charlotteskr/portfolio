@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useT } from '../i18n/LanguageProvider';
 
 // Kontaktinformasjonen lå tidligere på en egen side. Den står nå i footeren,
 // så den er tilgjengelig fra hvilken som helst side — ikke bare hvis man
@@ -21,6 +22,7 @@ const plainPaths = ['/', '/om'];
 
 export default function Footer() {
   const { pathname } = useLocation();
+  const t = useT();
   const isPlain = plainPaths.includes(pathname);
 
   return (
@@ -41,7 +43,7 @@ export default function Footer() {
       <div className="footer-meta">
         {!isPlain && (
           <Link to="/" className="footer-back">
-            ← tilbake til alle prosjekter
+            {t('← tilbake til alle prosjekter', '← back to all projects')}
           </Link>
         )}
         <span className="footer-copy">Charlotte Skråmestø | 2026</span>

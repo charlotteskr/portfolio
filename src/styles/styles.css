@@ -28,6 +28,21 @@
   --side: clamp(1.5rem, 8vw, 7rem);
 }
 
+/* Tekst bare for skjermlesere: tas ut av flaten, men ikke ut av
+   tilgjengelighetstreet slik display: none ville gjort. Brukes til å gi
+   språkvelgeren hele språknavnet der flaten bare viser koden. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;

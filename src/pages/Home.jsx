@@ -3,6 +3,7 @@ import { projects } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function Home() {
+  // Navnet er det samme på begge språk, så tittelen trenger ingen oversettelse.
   useDocumentTitle('Charlotte Skråmestø');
 
   return (

@@ -22,6 +22,7 @@ nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 1.25rem;
   max-width: 1400px;
   margin: 0 auto;
   padding: 1.2rem var(--side);
@@ -30,7 +31,9 @@ nav {
 .nav-links {
   display: none;
   justify-content: space-between;
-  width: 100%;
+  /* flex: 1 framfor width: 100% — lenkene skal fylle plassen som er igjen
+     etter språkvelgeren, ikke hele linja og skyve den utenfor kanten. */
+  flex: 1;
   list-style: none;
 }
 
@@ -42,6 +45,49 @@ nav {
   text-decoration: none;
 }
 .nav-links a:hover { text-decoration: underline; }
+
+/* ── SPRÅKVELGER ──
+   To knapper med skillestrek mellom. Det valgte språket er det mørke og
+   understrekede; det andre er dempet, men holder 4,5:1 mot hvitt (--muted).
+   Ikke bare farge skiller dem: aria-pressed sier det samme til skjermlesere,
+   og understrekingen viser det uten at farge må oppfattes. */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.lang-option {
+  /* Samme treffflate på 44px som lenkene ellers på siden. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  min-height: 44px;
+  padding: 0 0.35rem;
+  background: none;
+  border: none;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lang-option:hover { color: var(--ink); }
+
+/* Skillestreken står mellom de to knappene, ikke rundt dem. */
+.lang-option + .lang-option {
+  border-left: 1px solid var(--light);
+}
+
+.lang-option.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: default;
+}
 
 /* ── HAMBURGER ── */
 .hamburger {
@@ -97,4 +143,7 @@ nav {
   nav { justify-content: space-between; }
   .nav-links { display: flex; }
   .hamburger { display: none; }
+
+  /* Med mus er 44px unødvendig, som for lenkene i styles.css. */
+  .lang-option { min-height: 0; padding: 0.2rem 0.5rem; }
 }

@@ -1,14 +1,7 @@
-import { useCallback, useState } from 'react';
-import {
-  findings,
-  heroMeta,
-  insights,
-  personas,
-  processPhases,
-  protoComponents,
-  team,
-} from '../data/mjospromenaden';
+import { useCallback, useMemo, useState } from 'react';
+import { mjospromenadenData } from '../data/mjospromenaden';
 import { Icon } from '../components/Icon';
+import { useT } from '../i18n/LanguageProvider';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLightbox } from '../hooks/useLightbox';
 import { usePageClass } from '../hooks/usePageClass';
@@ -22,6 +15,12 @@ function revealClass(index, cycle) {
 }
 
 export default function Mjospromenaden() {
+  const t = useT();
+  const { findings, heroMeta, insights, personas, processPhases, protoComponents, team } = useMemo(
+    () => mjospromenadenData(t),
+    [t]
+  );
+
   useDocumentTitle('Mjøspromenaden — Charlotte Skråmestø');
   usePageClass('case-mjos');
   useReveal();
@@ -43,15 +42,19 @@ export default function Mjospromenaden() {
       {/* HERO */}
       <section className="hero">
         <div className="hero-inner">
-          <p className="hero-tag">Prosjekt — Tjenestedesign / UX</p>
+          <p className="hero-tag">
+            {t('Prosjekt — Tjenestedesign / UX', 'Project — Service design / UX')}
+          </p>
           <h1 className="hero-title">
             {/* Egen span rundt ordet: det skal aldri brytes midt i. */}
             <span className="hero-title-word">Mjøspromenaden</span>
-            <em>en blågrønn byoase</em>
+            <em>{t('en blågrønn byoase', 'a blue-green urban oasis')}</em>
           </h1>
           <p className="hero-desc">
-            Utredning av informasjon om Mjøspromenaden og forslag til hvordan informasjonen
-            skal kommuniseres til studenttilflyttere i Gjøvik kommune.
+            {t(
+              'Utredning av informasjon om Mjøspromenaden og forslag til hvordan informasjonen skal kommuniseres til studenttilflyttere i Gjøvik kommune.',
+              'A study of the information available about Mjøspromenaden, and a proposal for how that information should be communicated to students moving to Gjøvik.'
+            )}
           </p>
         </div>
         <div className="hero-meta">
@@ -63,7 +66,7 @@ export default function Mjospromenaden() {
           ))}
         </div>
         <a href="#prototype" className="scroll-hint-btn">
-          Se løsning &amp; prototype
+          {t('Se løsning & prototype', 'See the solution & prototype')}
           <span className="scroll-hint-arrow">↓</span>
         </a>
       </section>
@@ -72,23 +75,26 @@ export default function Mjospromenaden() {
       <section className="problem-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--coral)' }}></div>
-          <span className="eyebrow-text">Problemstilling</span>
+          <span className="eyebrow-text">{t('Problemstilling', 'Problem statement')}</span>
         </div>
         <div className="problem-grid">
           <div>
-            <h2 className="section-title reveal">Hvilke barrierer eksisterer?</h2>
+            <h2 className="section-title reveal">
+              {t('Hvilke barrierer eksisterer?', 'What barriers are in the way?')}
+            </h2>
           </div>
           <div>
             <p className="section-body reveal">
-              Hvilke barrierer eksisterer for at studenttilflyttere skal få tilstrekkelig
-              informasjon om Mjøspromenaden, og hvilke tiltak kan iverksettes for å gjøre det
-              lettere å finne frem til og oppsøke Mjøspromenaden?
+              {t(
+                'Hvilke barrierer eksisterer for at studenttilflyttere skal få tilstrekkelig informasjon om Mjøspromenaden, og hvilke tiltak kan iverksettes for å gjøre det lettere å finne frem til og oppsøke Mjøspromenaden?',
+                'What is stopping students who move to Gjøvik from getting enough information about Mjøspromenaden, and what could be done to make the promenade easier to find and visit?'
+              )}
             </p>
             <p className="section-body reveal reveal-delay-1" style={{ marginTop: '1rem' }}>
-              Mitt bidrag var gjennom ulike metoder for innsiktsinnsamling, analyse, idéutvikling,
-              semi-prototyping og testing — presentert som en rekke anbefalinger og idéer med mål
-              om å redusere forvirring, øke bevisstheten om området og fremme Mjøspromenaden som
-              et mer attraktivt sted.
+              {t(
+                'Mitt bidrag var gjennom ulike metoder for innsiktsinnsamling, analyse, idéutvikling, semi-prototyping og testing — presentert som en rekke anbefalinger og idéer med mål om å redusere forvirring, øke bevisstheten om området og fremme Mjøspromenaden som et mer attraktivt sted.',
+                'My contribution ran through the whole process — research methods, analysis, ideation, semi-prototyping and testing — and came out as a set of recommendations and ideas meant to reduce confusion, raise awareness of the area and make the promenade a more appealing place to go.'
+              )}
             </p>
           </div>
         </div>
@@ -98,11 +104,16 @@ export default function Mjospromenaden() {
       <section className="process-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--coral)' }}></div>
-          <span className="eyebrow-text">Tjenesteløpet — Double Diamond</span>
+          <span className="eyebrow-text">
+            {t('Tjenesteløpet — Double Diamond', 'The service process — Double Diamond')}
+          </span>
         </div>
-        <h2 className="section-title reveal">Prosessen</h2>
+        <h2 className="section-title reveal">{t('Prosessen', 'The process')}</h2>
         <p className="section-body reveal">
-          Klikk på et trinn for å se metodene som ble brukt i den fasen.
+          {t(
+            'Klikk på et trinn for å se metodene som ble brukt i den fasen.',
+            'Select a step to see the methods used in that phase.'
+          )}
         </p>
 
         <div className="process-track reveal">
@@ -144,12 +155,16 @@ export default function Mjospromenaden() {
       <section className="insights-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--sky)' }}></div>
-          <span className="eyebrow-text">Innsiktsmetoder</span>
+          <span className="eyebrow-text">{t('Innsiktsmetoder', 'Research methods')}</span>
         </div>
-        <h2 className="section-title reveal">Slik samlet vi innsikt</h2>
+        <h2 className="section-title reveal">
+          {t('Slik samlet vi innsikt', 'How we gathered insight')}
+        </h2>
         <p className="section-body reveal">
-          Over 4 måneder ble det gjennomført en rekke metodiske tilnærminger for å forstå
-          brukernes opplevelse av Mjøspromenaden.
+          {t(
+            'Over 4 måneder ble det gjennomført en rekke metodiske tilnærminger for å forstå brukernes opplevelse av Mjøspromenaden.',
+            'Over four months we worked through a range of methods to understand how people actually experience Mjøspromenaden.'
+          )}
         </p>
         <div className="insights-grid" style={{ marginTop: '3rem' }}>
           {insights.map((item, index) => (
@@ -175,9 +190,9 @@ export default function Mjospromenaden() {
       <section className="findings-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--sky)' }}></div>
-          <span className="eyebrow-text">Hovedfunn</span>
+          <span className="eyebrow-text">{t('Hovedfunn', 'Key findings')}</span>
         </div>
-        <h2 className="section-title reveal">Hva vi oppdaget</h2>
+        <h2 className="section-title reveal">{t('Hva vi oppdaget', 'What we found')}</h2>
         <div className="findings-grid">
           {findings.map((item, index) => (
             <div className={`finding-item ${revealClass(index, 3)}`} key={item.label}>
@@ -195,12 +210,16 @@ export default function Mjospromenaden() {
       <section className="personas-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--pink)' }}></div>
-          <span className="eyebrow-text">Personas</span>
+          <span className="eyebrow-text">{t('Personas', 'Personas')}</span>
         </div>
-        <h2 className="section-title reveal">Brukerne vi designet for</h2>
+        <h2 className="section-title reveal">
+          {t('Brukerne vi designet for', 'The people we designed for')}
+        </h2>
         <p className="section-body reveal">
-          Med utgangspunkt i innsiktsmetoder og refleksjon ble to personas utformet — begge
-          studenter i Gjøvik med behov og utfordringer knyttet til informasjon om Mjøspromenaden.
+          {t(
+            'Med utgangspunkt i innsiktsmetoder og refleksjon ble to personas utformet — begge studenter i Gjøvik med behov og utfordringer knyttet til informasjon om Mjøspromenaden.',
+            'Drawing on the research and our own reflection, we built two personas — both students in Gjøvik, each with their own needs and frustrations around information about the promenade.'
+          )}
         </p>
         <div className="personas-grid" style={{ marginTop: '2.5rem' }}>
           {personas.map((persona, index) => (
@@ -223,7 +242,7 @@ export default function Mjospromenaden() {
               </div>
               <div className="persona-cols">
                 <div>
-                  <div className="persona-col-title">Behov</div>
+                  <div className="persona-col-title">{t('Behov', 'Needs')}</div>
                   <ul className="persona-list">
                     {persona.needs.map((need) => (
                       <li key={need}>{need}</li>
@@ -231,7 +250,7 @@ export default function Mjospromenaden() {
                   </ul>
                 </div>
                 <div>
-                  <div className="persona-col-title">Utfordringer</div>
+                  <div className="persona-col-title">{t('Utfordringer', 'Challenges')}</div>
                   <ul className="persona-list">
                     {persona.challenges.map((challenge) => (
                       <li key={challenge}>{challenge}</li>
@@ -249,11 +268,12 @@ export default function Mjospromenaden() {
         <div className="quote-inner reveal">
           <div className="quote-mark">"</div>
           <p className="quote-text">
-            Gjennom ulike metoder for innsiktsinnsamling, analyse, idéutvikling, semi-prototyping
-            og testing presenterer vi anbefalinger med mål om å redusere forvirring og fremme
-            Mjøspromenaden som et mer attraktivt sted.
+            {t(
+              'Gjennom ulike metoder for innsiktsinnsamling, analyse, idéutvikling, semi-prototyping og testing presenterer vi anbefalinger med mål om å redusere forvirring og fremme Mjøspromenaden som et mer attraktivt sted.',
+              'Through research, analysis, ideation, semi-prototyping and testing we present a set of recommendations aimed at reducing confusion and making Mjøspromenaden a more appealing place to go.'
+            )}
           </p>
-          <span className="quote-source">— Prosjektsammendrag</span>
+          <span className="quote-source">{t('— Prosjektsammendrag', '— Project abstract')}</span>
         </div>
       </div>
 
@@ -261,14 +281,18 @@ export default function Mjospromenaden() {
       <section className="solution-section" id="prototype">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--yellow)' }}></div>
-          <span className="eyebrow-text">Løsning og prototype</span>
+          <span className="eyebrow-text">
+            {t('Løsning og prototype', 'Solution and prototype')}
+          </span>
         </div>
-        <h2 className="section-title reveal">Kommunikasjonsstrategi</h2>
+        <h2 className="section-title reveal">
+          {t('Kommunikasjonsstrategi', 'Communication strategy')}
+        </h2>
         <p className="section-body reveal" style={{ color: 'rgba(255,255,255,0.7)' }}>
-          Løsningen består av syv komponenter som tilsammen kommuniserer informasjon om
-          Mjøspromenaden til studenter — med en klar logisk sammenheng som gir brukeren mulighet
-          til å navigere i området og finne informasjon på en tydelig og tilgjengelig måte. Velg
-          en komponent for å se mer. Klikk inn på bildene for å se mer detaljer
+          {t(
+            'Løsningen består av syv komponenter som tilsammen kommuniserer informasjon om Mjøspromenaden til studenter — med en klar logisk sammenheng som gir brukeren mulighet til å navigere i området og finne informasjon på en tydelig og tilgjengelig måte. Velg en komponent for å se mer. Klikk inn på bildene for å se mer detaljer',
+            'The solution is made up of seven components that together communicate information about Mjøspromenaden to students — connected by a clear logic that lets people navigate the area and find what they need in a plain, accessible way. Select a component to see more, and click an image for the details.'
+          )}
         </p>
 
         <div className="proto-intro">
@@ -296,7 +320,10 @@ export default function Mjospromenaden() {
               id="protoVisual"
               style={{ '--ratio': proto.width / proto.height }}
               onClick={() => setZoomed(true)}
-              aria-label={`Vis ${proto.title} i større format`}
+              aria-label={t(
+                `Vis ${proto.title} i større format`,
+                `View ${proto.title} at a larger size`
+              )}
             >
               <img
                 className="proto-visual-img"
@@ -335,7 +362,7 @@ export default function Mjospromenaden() {
             <button
               type="button"
               className="proto-lightbox-close"
-              aria-label="Lukk"
+              aria-label={t('Lukk', 'Close')}
               onClick={closeLightbox}
             >
               ×
@@ -353,14 +380,16 @@ export default function Mjospromenaden() {
       <section className="reflection-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--yellow)' }}></div>
-          <span className="eyebrow-text">Oppsummering</span>
+          <span className="eyebrow-text">{t('Oppsummering', 'In summary')}</span>
         </div>
-        <h2 className="section-title reveal">Refleksjon over prosessen</h2>
+        <h2 className="section-title reveal">
+          {t('Refleksjon over prosessen', 'Reflecting on the process')}
+        </h2>
         <p className="section-body reveal">
-          Prosjektet utfordret oss til å se helheten av brukeropplevelsen, og bryte det ned til
-          konkrete deler og hente ut hva som var viktigst. Oppgaven utfordret meg som
-          interaksjonsdesigner ved å se på hvordan flere deler av løsningen jobber sammen for å
-          skape en helhetlig løsning.
+          {t(
+            'Prosjektet utfordret oss til å se helheten av brukeropplevelsen, og bryte det ned til konkrete deler og hente ut hva som var viktigst. Oppgaven utfordret meg som interaksjonsdesigner ved å se på hvordan flere deler av løsningen jobber sammen for å skape en helhetlig løsning.',
+            'The project pushed us to see the user experience as a whole, break it down into concrete parts and pull out what mattered most. It challenged me as an interaction designer to look at how several parts of a solution work together to form one coherent whole.'
+          )}
         </p>
       </section>
 
@@ -368,18 +397,21 @@ export default function Mjospromenaden() {
       <section className="team-section">
         <div className="section-eyebrow reveal">
           <div className="eyebrow-dot" style={{ background: 'var(--coral)' }}></div>
-          <span className="eyebrow-text">Team</span>
+          <span className="eyebrow-text">{t('Team', 'Team')}</span>
         </div>
-        <h2 className="section-title reveal">Teamet bak</h2>
+        <h2 className="section-title reveal">{t('Teamet bak', 'The team behind it')}</h2>
         <p className="section-body reveal">
-          Bacheloroppgaven ble gjennomført av to tjenestedesignere.
+          {t(
+            'Bacheloroppgaven ble gjennomført av to tjenestedesignere.',
+            'The thesis was carried out by two service designers.'
+          )}
         </p>
         <div className="team-grid reveal">
           {team.map((member) => (
             <div className={`team-member${member.me ? ' me' : ''}`} key={member.name}>
               <span className="team-name">{member.name}</span>
               <span className="team-role">{member.role}</span>
-              {member.me && <span className="team-flag">Meg</span>}
+              {member.me && <span className="team-flag">{t('Meg', 'Me')}</span>}
             </div>
           ))}
         </div>
