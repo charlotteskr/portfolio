@@ -409,79 +409,17 @@ export function ksKunnskapData(t) {
       height: 787,
     },
 
-    // Mockupene som ble laget for presentasjonen for å vise løsningen i bruk.
-    mockups: [
-      {
-        image: '/bilder/ks-kunnskap/mockup-forside.webp',
-        alt: t(
-          'Mockup av KS Kunnskap: innloggingssiden på en bærbar datamaskin, med startsiden og Mine læringsløp i et vindu foran',
-          'Mockup of KS Kunnskap: the login page on a laptop, with the start page and My learning paths in a window in front'
-        ),
-        title: t('Forsiden', 'The front page'),
-        desc: t(
-          'Innlogging og startside — det første brukeren møter i plattformen.',
-          'Login and start page — the first thing anyone meets in the platform.'
-        ),
-        width: 1800,
-        height: 1063,
-      },
-      {
-        image: '/bilder/ks-kunnskap/mockup-kurskatalog.webp',
-        alt: t(
-          'Mockup på bærbar datamaskin av felles kurskatalog med kurskort i rutenett',
-          'Laptop mockup of the shared course catalogue, with course cards in a grid'
-        ),
-        title: t('Felles kurskatalog', 'Shared course catalogue'),
-        desc: t(
-          'Kvalitetssikrede kurs fra hele sektoren, samlet ett sted.',
-          'Quality-assured courses from across the sector, gathered in one place.'
-        ),
-        width: 1800,
-        height: 1225,
-      },
-      {
-        image: '/bilder/ks-kunnskap/mockup-legemiddel.webp',
-        alt: t(
-          'To mockups av legemiddelhåndteringskurset: modulliste på bærbar datamaskin og en åpen leksjon i nettleservindu',
-          'Two mockups of the medication handling course: the module list on a laptop, and an open lesson in a browser window'
-        ),
-        title: t('Legemiddelhåndtering', 'Medication handling'),
-        desc: t(
-          'Kurset med tilhørende passeringstest, vist som modulliste og åpen leksjon.',
-          'The course and its qualifying test, shown as a module list and as an open lesson.'
-        ),
-        width: 1800,
-        height: 1058,
-      },
-      {
-        image: '/bilder/ks-kunnskap/mockup-leksjonsstudio.webp',
-        alt: t(
-          'Mockup av leksjonsstudio med lysbildeliste til venstre og en åpen leksjon under redigering',
-          'Mockup of the lesson studio, with a slide list on the left and a lesson open for editing'
-        ),
-        title: t('Leksjonsstudio', 'Lesson studio'),
-        desc: t(
-          'Forfatterverktøyet der kommunene bygger egne kurs av tekst, bilde, video og oppgaver.',
-          'The authoring tool where municipalities build their own courses from text, images, video and exercises.'
-        ),
-        width: 1800,
-        height: 1290,
-      },
-      {
-        image: '/bilder/ks-kunnskap/mockup-mobil.webp',
-        alt: t(
-          'Mockup på mobil av mine læringsløp i KS Kunnskap',
-          'Phone mockup of My learning paths in KS Kunnskap'
-        ),
-        title: t('På mobil', 'On a phone'),
-        desc: t(
-          'Plattformen fungerer på PC, nettbrett og mobil.',
-          'The platform works on computer, tablet and phone.'
-        ),
-        width: 444,
-        height: 900,
-        narrow: true,
-      },
-    ],
+    // Mockupen av forsiden, laget til presentasjonen. De øvrige mockupene lå
+    // i en fanevisning i markedsmateriell-seksjonen; den er fjernet, så denne
+    // ene er det som står igjen på siden.
+    frontPageMockup: {
+      image: '/bilder/ks-kunnskap/mockup-forside.webp',
+      alt: t(
+        'Mockup av KS Kunnskap: innloggingssiden på en bærbar datamaskin, med startsiden og Mine læringsløp i et vindu foran',
+        'Mockup of KS Kunnskap: the login page on a laptop, with the start page and My learning paths in a window in front'
+      ),
+      width: 1800,
+      height: 1063,
+    },
   };
 }

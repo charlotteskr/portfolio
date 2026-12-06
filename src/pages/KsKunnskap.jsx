@@ -21,7 +21,7 @@ export default function KsKunnskap() {
     flyer,
     heroMeta,
     illustrations,
-    mockups,
+    frontPageMockup,
     palette,
     pillars,
     presentationCover,
@@ -32,18 +32,11 @@ export default function KsKunnskap() {
     workAreas,
   } = useMemo(() => ksKunnskapData(t), [t]);
 
-  // Mockupene som hører til presentasjonen. Den første ligger alene i kapittel
-  // 01 og er derfor ikke med her.
-  const presentationMockups = mockups.slice(1);
-
   useDocumentTitle('KS Kunnskap — Charlotte Skråmestø');
   usePageClass('case-ks');
   useReveal();
 
-  const [activeMockup, setActiveMockup] = useState(0);
   const [zoomed, setZoomed] = useState(null);
-
-  const mockup = presentationMockups[activeMockup];
 
   // Escape, scrollås og fokushåndtering ligger i useLightbox — se hooken.
   // Klikk i overlegget håndteres på elementet selv.
@@ -149,7 +142,7 @@ export default function KsKunnskap() {
             type="button"
             className="ks-mockup-visual"
             onClick={() =>
-              setZoomed({ image: mockups[0].image, alt: mockups[0].alt })
+              setZoomed({ image: frontPageMockup.image, alt: frontPageMockup.alt })
             }
             aria-label={t(
               'Vis forsiden i større format',
@@ -157,10 +150,10 @@ export default function KsKunnskap() {
             )}
           >
             <img
-              src={mockups[0].image}
-              alt={mockups[0].alt}
-              width={mockups[0].width}
-              height={mockups[0].height}
+              src={frontPageMockup.image}
+              alt={frontPageMockup.alt}
+              width={frontPageMockup.width}
+              height={frontPageMockup.height}
               loading="lazy"
             />
           </button>
@@ -499,6 +492,28 @@ export default function KsKunnskap() {
             'Some widgets, such as the accordion and the news feed, were coded with the help of M365 Copilot and iterated on until they were usable and showed the content with intent. You can see the result in the resource centre above — the news column, the section cards and the content blocks are all built this way.'
           )}
         </p>
+        <p className="ks-body reveal reveal-delay-2" style={{ marginTop: '1rem' }}>
+          {t(
+            'En god del av tekstinnholdet ble også strukturert med HTML og CSS for å tydeliggjøre hva som faktisk står der. Overskrifter, inndelinger og framhevinger gjør at ett poeng skiller seg fra det neste, framfor at alt ligger som ett langt avsnitt — samme tanke om mindre kognitiv belastning som ligger bak resten av arbeidet.',
+            'A good deal of the text content was also structured with HTML and CSS to make clearer what is actually there. Headings, divisions and emphasis let one point stand apart from the next, rather than leaving everything as one long stretch of prose — the same thinking about cognitive load that runs through the rest of the work.'
+          )}
+        </p>
+
+        <p className="ks-body reveal" style={{ marginTop: '1rem' }}>
+          {t(
+            'Gjestesiden er åpen uten innlogging, så mye av dette kan ses i bruk der.',
+            'The guest site is open without a login, so a good deal of this can be seen in use there.'
+          )}
+        </p>
+        <a
+          className="ks-cta reveal"
+          href="https://gjest.kskunnskap.no"
+          target="_blank"
+          rel="noopener"
+        >
+          {t('Se gjestesiden (gjest.kskunnskap.no)', 'See the guest site (gjest.kskunnskap.no)')}
+          <span aria-hidden="true">↗</span>
+        </a>
       </section>
 
       {/* BILDEBIBLIOTEK */}
@@ -607,48 +622,6 @@ export default function KsKunnskap() {
             )}
           </figcaption>
         </figure>
-
-        {/* Én mockup per fane, samme grep som på Storebrand-siden: teksten
-            forklarer bildet som står under den, og bildet får hele rammens
-            bredde i stedet for en halv rutenettspalte. */}
-        <div className="ks-showcase reveal">
-          <div className="ks-tabs">
-            {presentationMockups.map((item, index) => (
-              <button
-                key={item.image}
-                type="button"
-                className={`ks-tab${index === activeMockup ? ' active' : ''}`}
-                onClick={() => setActiveMockup(index)}
-                aria-pressed={index === activeMockup}
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
-
-          <div className="ks-showcase-body">
-            <div className="ks-showcase-title">{mockup.title}</div>
-            <p className="ks-showcase-desc">{mockup.desc}</p>
-          </div>
-
-          <button
-            type="button"
-            className={`ks-showcase-visual${mockup.narrow ? ' narrow' : ''}`}
-            onClick={() => setZoomed({ image: mockup.image, alt: mockup.alt })}
-            aria-label={t(
-              `Vis ${mockup.title} i større format`,
-              `View ${mockup.title} at a larger size`
-            )}
-          >
-            <img
-              src={mockup.image}
-              alt={mockup.alt}
-              width={mockup.width}
-              height={mockup.height}
-              loading="lazy"
-            />
-          </button>
-        </div>
 
         <h3 className="ks-sub reveal">{t('Flyeren', 'The flyer')}</h3>
         <p className="ks-body reveal">
